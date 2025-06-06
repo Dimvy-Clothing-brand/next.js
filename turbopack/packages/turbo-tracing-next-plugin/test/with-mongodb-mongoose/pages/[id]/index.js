@@ -12,7 +12,7 @@ const PetPage = ({ pet }) => {
     const petID = router.query.id;
 
     // Validate petID as a valid MongoDB ObjectId
-    if (!/^[a-fA-F0-9]{24}$/.test(petID)) {
+    if (typeof petID !== 'string' || !/^[a-fA-F0-9]{24}$/.test(petID)) {
       setMessage("Invalid pet ID.");
       return;
     }
