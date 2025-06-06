@@ -15,7 +15,7 @@ export default function Page() {
         if (['push', 'replace'].includes(method) && typeof router[method] === 'function') {
           router[method](invalidLink)
         } else {
-          console.error(`Invalid method: ${method}`);
+          throw new Error(`Invalid method: ${method}`);
         }
       }}
     >
