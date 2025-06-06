@@ -46,7 +46,7 @@ export default async function handler(
         if (typeof id !== "string" || !id.match(/^[0-9a-fA-F]{24}$/)) {
           return res.status(400).json({ success: false, message: "Invalid ID format" });
         }
-        const deletedPet = await Pet.deleteOne({ _id: { $eq: id } });
+        const deletedPet = await Pet.deleteOne({ _id: id });
         if (!deletedPet) {
           return res.status(400).json({ success: false });
         }
