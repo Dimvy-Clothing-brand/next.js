@@ -43,7 +43,7 @@ export async function serveSlowImage() {
     let delay = Number(parsedUrl.searchParams.get('delay')) || 500
     const status = Number(parsedUrl.searchParams.get('status')) || 200
 
-    if (delay > 1000) {
+    if (delay > MAX_DELAY) {
       res.statusCode = 400
       res.end('Bad request: delay exceeds maximum allowed value.')
       return
