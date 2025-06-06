@@ -101,7 +101,7 @@ const isTestMode = !!(
   process.env.DEBUG
 )
 
-const sessionId = parseInt(crypto.randomBytes(8).toString('hex'), 16) % Number.MAX_SAFE_INTEGER
+const sessionId = crypto.randomInt(0, Number.MAX_SAFE_INTEGER)
 
 /**
  * Replaces turbopack://[project] with the specified project in the `source` field.
