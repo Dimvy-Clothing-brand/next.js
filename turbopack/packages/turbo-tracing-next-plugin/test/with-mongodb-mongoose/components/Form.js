@@ -25,7 +25,8 @@ const Form = ({ formId, petForm, forNewPet = true }) => {
     const { id } = router.query;
 
     // Validate the `id` parameter
-    if (!/^[a-fA-F0-9]{24}$/.test(id)) { // Example: Validate as a MongoDB ObjectId
+    // Validate the `id` parameter
+    if (typeof id !== "string" || !/^[a-fA-F0-9]{24}$/.test(id)) { // Example: Validate as a MongoDB ObjectId
       setMessage("Invalid pet ID");
       return;
     }
