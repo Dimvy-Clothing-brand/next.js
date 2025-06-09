@@ -12,7 +12,8 @@ export default function Page() {
       id="click-me"
       onClick={(e) => {
         e.preventDefault()
-        if (Object.prototype.hasOwnProperty.call(router, method) && typeof router[method] === 'function') {
+        const allowedMethods = ['push', 'replace']; // Whitelist of allowed methods
+        if (allowedMethods.includes(method) && typeof router[method] === 'function') {
           router[method](invalidLink)
         } else {
           console.error(`Invalid method: ${method}`);
